@@ -39,8 +39,7 @@
     "factory/*",
     ".claude/agents/*",
     ".claude/skills/factory/*",
-    ".github/workflows/checks.yml",
-    ".github/workflows/factory-tests.yml"
+    ".github/workflows/checks.yml"
   ],
   "ports": {
     "base": 5100,

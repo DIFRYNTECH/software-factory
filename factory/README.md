@@ -28,23 +28,10 @@ into them. What differs lives in:
   approved. `[]` turns this off.
 - `protected_paths`: jobs can't edit the factory, its checks or its CI.
 
-## Add it to an existing project
+## Updating
 
-1. Copy `factory/` (without `jobs/`), `.claude/agents/`, `.claude/skills/factory/` and
-   `.github/workflows/{checks,factory-tests}.yml`. Check for name clashes first.
-2. Append this repo's `.gitattributes` lines, and `/factory/jobs/` and `/.worktrees/` to
-   `.gitignore`.
-3. Set `base_branch` and `merge_method` in `config.json`, and the branch in the workflows.
-4. Run `bash factory/checks.sh`. It detects Node, Python, Go and Rust projects at the
-   repo root. For anything else, put your commands in it. With no test suite yet, set
-   `REQUIRE_TESTS=0`.
-5. Add the "Running it" section of `AGENTS.md` to that project's, along with how to
-   set up a checkout and start its dev server on a given port.
-6. Commit, push, then run `factory/bin/job labels` and `factory/bin/job doctor`.
-
-## Tests
-
-    python -X utf8 -m unittest discover -s factory/tests
+These files are installed from the software-factory repo; `VERSION` says which commit.
+Make improvements there, not here, then run its `install.sh` on this project again.
 
 ## Origin and license
 

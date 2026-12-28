@@ -14,7 +14,7 @@ import time
 import unittest
 from pathlib import Path
 
-SOURCE = Path(__file__).resolve().parents[1]
+SOURCE = Path(__file__).resolve().parents[1] / "factory"
 BASH = os.environ.get("FACTORY_BASH") or shutil.which("bash")
 PASSING = "#!/usr/bin/env bash\necho 'checks ✓'\n"
 
@@ -64,7 +64,7 @@ class FactoryTest(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp(prefix="factory test ")).resolve()  # a space, on purpose
         self.repo = self.tmp / "repo"
-        shutil.copytree(SOURCE, self.repo / "factory", ignore=shutil.ignore_patterns("jobs", "__pycache__", "tests"))
+        shutil.copytree(SOURCE, self.repo / "factory", ignore=shutil.ignore_patterns("jobs", "__pycache__"))
         subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(self.tmp / "origin.git")], check=True)
         self.git("init", "-q", "-b", "main")
         for k, v in {"user.name": "t", "user.email": "t@example.test", "core.autocrlf": "false"}.items():
