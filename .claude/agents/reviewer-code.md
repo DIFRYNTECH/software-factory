@@ -38,6 +38,9 @@ rewrites files, such as `--fix`.
 
 ## What to look for
 
+Start with what `AGENTS.md`, and any brief it points to, says matters in this project.
+Then:
+
 - **Correctness**: it does what the spec's requirements say. Look for edge
   cases, missing awaits, unhandled errors, and off-by-one or wrong-path bugs.
 - **Simplicity**: it is the smallest change that fully meets the spec, with no

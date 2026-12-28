@@ -46,6 +46,9 @@ never kill by process name.
 
 ## What to look for
 
+Start with what `AGENTS.md`, and any brief it points to, says matters in this project.
+Then:
+
 - It looks like it belongs in the app: the same colours, type scale, spacing,
   radii and backgrounds as the components around it.
 - It uses the existing styling system and classes. Flag new one-off CSS or

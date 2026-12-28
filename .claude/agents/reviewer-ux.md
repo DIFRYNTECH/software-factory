@@ -44,6 +44,9 @@ never kill by process name.
 
 ## What to look for
 
+Start with what `AGENTS.md`, and any brief it points to, says matters in this project.
+Then:
+
 - The flow does what the spec promises, with no dead ends.
 - Loading, empty and error states exist and say something useful.
 - Each kind of user the change affects (signed out, signed in, different roles)

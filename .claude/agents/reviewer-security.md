@@ -31,6 +31,9 @@ is in the main checkout; your one file goes there.
 
 ## What to look for
 
+Start with what `AGENTS.md`, and any brief it points to, says matters in this project.
+Then:
+
 - **Access control**: every new or changed endpoint, handler or query checks who
   the caller is and that they own what they touch. Database or storage rules
   that open data to the wrong readers.

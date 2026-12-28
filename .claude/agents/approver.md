@@ -49,6 +49,7 @@ ESCALATE if any of them fails, or if the change:
 - changes deploy, CI or hosting config;
 - migrates a database schema, sends email, writes production data, or adds a
   dependency;
+- is something `AGENTS.md` says a human must always see;
 - sets up a new project: the stack is the human's call;
 - rests on a spec Assumption that is really a product or business decision, such
   as pricing, public copy about the business, or what is free versus paid.

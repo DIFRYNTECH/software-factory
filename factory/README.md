@@ -11,6 +11,15 @@ and Linux, in an empty repo or an existing one.
 Needs Git, Python 3.10+, Claude Code 2.1.257+ and a signed-in `gh`. UI jobs also need
 `agent-browser`. `factory/bin/job doctor` reports what is missing.
 
+## One factory, any project
+
+The agents, skill and scripts are the same in every project. Never write project details
+into them. What differs lives in:
+
+- `AGENTS.md`: what the project is, its brief, scope, rules, users, design, high-risk
+  areas, and what a human must always see. Every agent reads it.
+- `factory/config.json` and `factory/checks.sh`: branch, limits and check commands.
+
 ## Defaults worth knowing (`config.json`)
 
 - `auto_merge: false`: the factory never merges; you merge each PR.
