@@ -1,0 +1,4 @@
+# Bash breaks on CRLF, which Git on Windows checks out by default.
+*.sh          text eol=lf
+/factory/**   text eol=lf
+/.claude/**   text eol=lf

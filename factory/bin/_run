@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Shared launcher: finds a real Python 3.10+ and runs factory/lib/<name>.py in
+# UTF-8 mode. Windows ships a `python3` stub that only opens the Microsoft Store,
+# so each candidate has to prove it runs.
+set -euo pipefail
+name="$1"; shift
+lib="$(cd "$(dirname "${BASH_SOURCE[0]}")/../lib" && pwd)"
+# Windows programs that ask for `bash` can get WSL's; hand Python this one.
+if command -v cygpath >/dev/null 2>&1; then
+  FACTORY_BASH="$(cygpath -w "$BASH")"
+  export FACTORY_BASH
+fi
+for py in python3 python py; do
+  if "$py" -c 'import sys; sys.exit(sys.version_info < (3, 10))' >/dev/null 2>&1 </dev/null; then
+    exec "$py" -X utf8 "$lib/$name.py" "$@"
+  fi
+done
+echo "factory: Python 3.10 or later not found on PATH" >&2
+exit 1
