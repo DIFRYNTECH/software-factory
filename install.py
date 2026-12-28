@@ -111,6 +111,7 @@ def main(argv):
         changes["CLAUDE.md"] = ("@AGENTS.md\n" + ("\n" + mine if mine else "")).encode()
 
     changes = {n: c for n, c in changes.items() if c != current(n)}
+    scripts = [n for n, c in changes.items() if c is not None and (n.startswith("factory/bin/") or n == "factory/checks.sh")]
     for name, content in changes.items():
         path = project / name
         if content is None:
@@ -118,9 +119,10 @@ def main(argv):
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(content)
+            if name in scripts:
+                path.chmod(0o755)
     if changes:
         git(project, "add", "-A", "--", *changes)
-        scripts = [n for n in changes if changes[n] is not None and (n.startswith("factory/bin/") or n == "factory/checks.sh")]
         if scripts:
             git(project, "add", "--chmod=+x", "--", *scripts)
     print(f"{'Updated' if installed else 'Installed'} to {commit[:7]}: {len(changes)} files staged in {project}, not committed.")
