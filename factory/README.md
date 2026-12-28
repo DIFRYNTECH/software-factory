@@ -26,6 +26,9 @@ into them. What differs lives in:
 - `concurrency: 1`: one job at a time. Raise it once you trust the results.
 - `ci_checks`: GitHub checks that must pass on the pushed commit before a PR is
   approved. `[]` turns this off.
+- No agent uses Fable, which needs usage credits on a Pro plan. Each agent's model is the
+  `model:` line in `.claude/agents/`; reviewers' models are under `routing` and
+  `surface_reviewers`.
 - `protected_paths`: jobs can't edit the factory, its checks or its CI.
 
 ## Updating
