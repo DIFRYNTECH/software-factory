@@ -213,7 +213,8 @@ class FactoryTest(unittest.TestCase):
         self.load()
         folder, _ = self.to_gate()
         transcript = self.tmp / "agent.jsonl"
-        transcript.write_text(json.dumps({"message": {"content": "Job: 001-dark-mode. Job folder: x"}}) + "\n")
+        rows = [{"type": "attachment"}, {"type": "user", "message": {"content": "Job: 001-dark-mode. Job folder: x"}}]
+        transcript.write_text("\n".join(map(json.dumps, rows)))
         event = json.dumps({"agent_transcript_path": str(transcript)})
         self.assertEqual(self.script("gate", "--hook", input=event).returncode, 0)
         self.checks("exit 1\n")
@@ -248,7 +249,8 @@ class FactoryTest(unittest.TestCase):
         self.job.transcripts_dir = lambda: agents
         (agents / "s/subagents").mkdir(parents=True)
         for i, path in enumerate((folder.as_posix(), str(folder))):
-            rows = [{"message": {"content": f"Job: 001-x. Job folder: {path}/. Rest"}}]
+            rows = [{"type": "attachment"},
+                    {"type": "user", "message": {"content": f"Job: 001-x. Job folder: {path}/. Rest"}}]
             for j, model in enumerate(("claude-opus-5-6", "claude-future-9")):
                 rows.append({"type": "assistant", "message": {"id": f"m{j}", "model": model, "usage": {"output_tokens": 1000000}}})
             (agents / f"s/subagents/agent-{i}.jsonl").write_text("\n".join(map(json.dumps, rows)))

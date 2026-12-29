@@ -307,7 +307,8 @@ def cost_usd(job):
     unpriced = set()
     for path in transcripts_dir().glob("*/subagents/agent-*.jsonl"):
         with path.open() as f:
-            first = f.readline()
+            # Claude Code can write attachment lines before the prompt.
+            first = next((line for line in f if json.loads(line).get("type") == "user"), "")
             if not first or needle.lower() not in prompt_text(first).replace("\\", "/").lower():
                 continue
             usage_by_message = {}
